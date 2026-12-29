@@ -30,7 +30,7 @@ Anote o que acontecer de estranho:
 4. Tela preta ou errada: `/fpslegacy resolucao 100` e me envie o `latest.log`.
 
 ## 6. Medir
-Feche outros programas. Mesmo lugar, mesma direção, sem mexer no mouse. Cada comparação leva cerca de 7 minutos.
+Em Opções > Vídeo, desligue o VSync e ponha o FPS máximo em Ilimitado. Feche outros programas. Mesmo lugar, mesma direção, sem mexer no mouse. Cada comparação leva cerca de 7 minutos.
 
 | Teste | Antes de comparar |
 |---|---|

@@ -1,4 +1,4 @@
-# Project FPS Legacy 0.12.0
+# Project FPS Legacy 0.12.1
 
 Mod Fabric (só cliente) para Minecraft **1.21.11**, pensado para um PC em que os gráficos são desenhados pelo processador (Mesa llvmpipe).
 

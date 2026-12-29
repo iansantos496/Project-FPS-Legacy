@@ -88,6 +88,8 @@ public final class Monitor {
 			STUTTERS.add(frame, newGc, newSlowTicks, newIo, newChunks);
 		}
 		if (session != null) {
+			// Sem isto o jogo limita a 30 FPS depois de 1 minuto parado e estraga a medição.
+			Minecraft.getInstance().getFramerateLimitTracker().onInputReceived();
 			advance(now, frame);
 		}
 	}
@@ -99,7 +101,7 @@ public final class Monitor {
 		comparing = false;
 		sessionSeconds = seconds;
 		session = new BenchmarkSession(new boolean[] {true}, seconds);
-		return "Benchmark de " + seconds + " s começa em 5 s.";
+		return "Benchmark de " + seconds + " s começa em 5 s." + capWarning();
 	}
 
 	public static String startComparison(int seconds) {
@@ -116,7 +118,14 @@ public final class Monitor {
 		session = new BenchmarkSession(COMPARISON_ORDER, seconds);
 		applySide();
 		return "Comparação de 6 execuções, cerca de " + (6 * (seconds + 5) + 59) / 60
-				+ " min. Fique parado, olhando para o mesmo lugar. O limite de construtores de chunk não entra nela.";
+				+ " min. Fique parado, olhando para o mesmo lugar. O limite de construtores de chunk não entra nela." + capWarning();
+	}
+
+	private static String capWarning() {
+		var options = Minecraft.getInstance().options;
+		return options.enableVsync().get() || options.framerateLimit().get() < 260
+				? " Atenção: desligue o VSync e ponha o FPS máximo em Ilimitado, senão o resultado fica preso no teto."
+				: "";
 	}
 
 	/** Cancela a medição em andamento e volta aos ajustes do perfil. */
@@ -280,7 +289,8 @@ public final class Monitor {
 						Metrics.CHUNK_BUILD.snapshot().averageMs(), Metrics.SERVER_TICK.snapshot().averageMs(),
 						STUTTERS.stutters()),
 				parts,
-				cpuLine,
+				cpuLine.split(" \\| outros ", 2)[0],
+				cpuLine.contains(" | outros ") ? "outros " + cpuLine.split(" \\| outros ", 2)[1] : "",
 				"Perfil " + FpsLegacy.config().profile() + " | resolução " + FpsLegacy.renderScale() + "%" + state
 		};
 	}
