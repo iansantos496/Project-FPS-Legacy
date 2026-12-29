@@ -1,5 +1,6 @@
 package dev.fpslegacy;
 
+import dev.fpslegacy.monitor.Monitor;
 import dev.fpslegacy.config.FpsLegacyConfig;
 import dev.fpslegacy.config.Tuning;
 import net.fabricmc.loader.api.FabricLoader;
@@ -47,6 +48,13 @@ public final class FpsLegacy {
 	/** 100 durante o lado "sem" da comparação. */
 	public static int renderScale() {
 		return override != null ? 100 : config().renderScale();
+	}
+
+	/** Muda e salva a resolução; usado pelo comando e pelo controle das opções. */
+	public static void setRenderScale(int percent) {
+		Monitor.stop("Medição cancelada: a resolução mudou.");
+		config().setRenderScale(percent);
+		config().save(LOGGER);
 	}
 
 	/** Reaplica a configuração depois de uma mudança por comando. */

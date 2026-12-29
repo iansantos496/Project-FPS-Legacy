@@ -86,10 +86,7 @@ public final class Commands {
 	}
 
 	private static void resolution(FabricClientCommandSource source, int percent) {
-		Monitor.stop("Medição cancelada: a resolução mudou.");
-		FpsLegacyConfig config = FpsLegacy.config();
-		config.setRenderScale(percent);
-		config.save(FpsLegacy.LOGGER);
+		FpsLegacy.setRenderScale(percent);
 		reply(source, percent == 100 ? "Resolução normal."
 				: "Mundo desenhado em " + percent + "% da resolução. Para voltar: /fpslegacy resolucao 100");
 	}

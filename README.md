@@ -1,4 +1,4 @@
-# Project FPS Legacy 0.12.1
+# Project FPS Legacy 0.13.0
 
 Mod Fabric (só cliente) para Minecraft **1.21.11**, pensado para um PC em que os gráficos são desenhados pelo processador (Mesa llvmpipe).
 
@@ -33,6 +33,8 @@ Todos começam com `/fpslegacy`.
 Ajustes: `entidades`, `blocos`, `itens_longe`, `estabilizador`, `animacoes_lentas` (`true`/`false`); `particulas`, `construtores` (número, `0` = sem limite).
 
 ## Resolução menor
+Em **Opções > Vídeo**, o primeiro controle é "Resolução do mundo". Também dá por comando.
+
 Comece com `/fpslegacy resolucao 75`; se quiser mais, `50`. O HUD e os menus continuam nítidos, o mundo fica borrado. Desligada (100%) por padrão. Entra no `comparar`. Com Iris instalado, não age. Se der erro, ela se desliga até reiniciar. Contorno de entidades brilhando pode sair diferente.
 
 Para testar, siga [docs/TESTES.md](docs/TESTES.md). O painel mostra também para onde vai o processador.

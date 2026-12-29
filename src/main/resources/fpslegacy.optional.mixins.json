@@ -7,7 +7,9 @@
 		"GameRendererMixin",
 		"LevelRendererTimingMixin",
 		"MinecraftAccessor",
-		"ParticleTimingMixin"
+		"OptionsSubScreenAccessor",
+		"ParticleTimingMixin",
+		"VideoSettingsScreenMixin"
 	],
 	"injectors": {
 		"defaultRequire": 0

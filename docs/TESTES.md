@@ -24,7 +24,7 @@ Anote o que acontecer de estranho:
 - Água, lava ou fogo parados ou piscando (no `performance` é normal ficarem mais lentos).
 
 ## 5. Resolução menor
-1. `/fpslegacy resolucao 75`: o mundo fica borrado e o HUD nítido.
+1. Em Opções > Vídeo, ponha "Resolução do mundo" em 75% (ou `/fpslegacy resolucao 75`): o mundo fica borrado e o HUD nítido.
 2. Segure um item, entre na água, olhe para um bloco (contorno) e abra o inventário.
 3. Redimensione a janela e aperte F11.
 4. Tela preta ou errada: `/fpslegacy resolucao 100` e me envie o `latest.log`.
