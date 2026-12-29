@@ -70,7 +70,7 @@ public class VanillaTest implements FabricClientGameTest {
 						client.levelRenderer.allChanged();
 					});
 					context.waitTicks(40);
-					world.getClientWorld().waitForChunksRender();
+					world.getClientWorld().waitForChunksRender(true, 3600);
 					context.waitTicks(100);
 					if (round == 0) {
 						context.takeScreenshot("vanilla_" + config.name());
