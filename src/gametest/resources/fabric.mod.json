@@ -5,6 +5,6 @@
 	"name": "FPS Legacy - teste",
 	"environment": "client",
 	"entrypoints": {
-		"fabric-client-gametest": ["dev.fpslegacy.test.SmokeTest"]
+		"fabric-client-gametest": ["dev.fpslegacy.test.SmokeTest", "dev.fpslegacy.test.HeavyTest"]
 	}
 }
