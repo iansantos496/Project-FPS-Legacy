@@ -33,7 +33,7 @@ jobs:
   # Abre o jogo numa tela virtual, desenhando pelo processador (llvmpipe).
   jogo:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-java@v5
@@ -47,6 +47,7 @@ jobs:
           LIBGL_ALWAYS_SOFTWARE: '1'
           # A cena pesada leva uns 12 minutos; só roda se o commit pedir.
           FPSL_MEDIR: ${{ contains(github.event.head_commit.message, '[medir]') && '1' || '' }}
+          FPSL_VANILLA: ${{ contains(github.event.head_commit.message, '[vanilla]') && '1' || '' }}
         run: xvfb-run -a -s "-screen 0 1440x900x24" ./gradlew runClientGameTest --stacktrace
       - name: Fotos da tela (no log)
         if: always()
