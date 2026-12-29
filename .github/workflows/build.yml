@@ -17,3 +17,15 @@ jobs:
         with:
           name: fps-legacy
           path: build/libs/
+      # Mostra os nomes de destino gravados nos Mixins do jar final.
+      - name: Conferir mixins no jar
+        run: |
+          JAR=$(ls build/libs/*.jar | grep -v sources | head -1)
+          mkdir /tmp/jar && unzip -q "$JAR" -d /tmp/jar
+          cd /tmp/jar
+          unzip -Z1 "$OLDPWD/$JAR" | grep -iE 'refmap|mixins.json' || true
+          cat *refmap*.json 2>/dev/null || true
+          for f in dev/fpslegacy/mixin/*.class dev/fpslegacy/optionalmixin/*.class; do
+            echo "=== $f"
+            javap -v -p "$f" | grep -E '(method=|target=|value=|targets=|"[a-zA-Z_]+")' | grep -vE '^ *#' || true
+          done
