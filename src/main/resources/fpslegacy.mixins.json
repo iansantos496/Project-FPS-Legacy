@@ -1,0 +1,16 @@
+{
+	"required": true,
+	"package": "dev.fpslegacy.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"client": [
+		"BlockEntityRenderDispatcherMixin",
+		"EntityRendererMixin",
+		"ParticleEngineMixin",
+		"RegionFileStorageMixin",
+		"RenderBuffersMixin",
+		"SectionCompilerMixin"
+	],
+	"injectors": {
+		"defaultRequire": 0
+	}
+}

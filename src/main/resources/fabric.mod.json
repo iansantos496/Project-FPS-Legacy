@@ -1,0 +1,18 @@
+{
+	"schemaVersion": 1,
+	"id": "fpslegacy",
+	"version": "${version}",
+	"name": "Project FPS Legacy",
+	"description": "Otimização para hardware limitado: ocultação de entidades, limites de partículas e de construtores de chunk, e medição de desempenho.",
+	"environment": "client",
+	"entrypoints": {
+		"client": ["dev.fpslegacy.FpsLegacyClient"]
+	},
+	"mixins": ["fpslegacy.mixins.json", "fpslegacy.optional.mixins.json"],
+	"depends": {
+		"fabricloader": ">=0.18.0",
+		"minecraft": "1.21.11",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}

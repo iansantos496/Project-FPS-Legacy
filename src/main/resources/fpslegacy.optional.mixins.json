@@ -1,0 +1,15 @@
+{
+	"required": false,
+	"package": "dev.fpslegacy.optionalmixin",
+	"compatibilityLevel": "JAVA_21",
+	"client": [
+		"AnimationStateMixin",
+		"GameRendererMixin",
+		"LevelRendererTimingMixin",
+		"MinecraftAccessor",
+		"ParticleTimingMixin"
+	],
+	"injectors": {
+		"defaultRequire": 0
+	}
+}
