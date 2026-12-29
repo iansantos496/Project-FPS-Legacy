@@ -27,7 +27,8 @@ Anote o que acontecer de estranho:
 1. Em Opções > Vídeo, ponha "Resolução do mundo" em 75% (ou `/fpslegacy resolucao 75`): o mundo fica borrado e o HUD nítido.
 2. Segure um item, entre na água, olhe para um bloco (contorno) e abra o inventário.
 3. Redimensione a janela e aperte F11.
-4. Tela preta ou errada: `/fpslegacy resolucao 100` e me envie o `latest.log`.
+4. Ligue "Resolução automática" (meta 30) e jogue num lugar pesado e num leve: veja se muda sem engasgar nem ficar piscando.
+5. Tela preta ou errada: `/fpslegacy resolucao 100` e me envie o `latest.log`.
 
 ## 6. Medir
 Em Opções > Vídeo, desligue o VSync e ponha o FPS máximo em Ilimitado. Feche outros programas. Mesmo lugar, mesma direção, sem mexer no mouse. Cada comparação leva cerca de 7 minutos.

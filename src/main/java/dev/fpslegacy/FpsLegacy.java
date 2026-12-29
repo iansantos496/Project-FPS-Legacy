@@ -3,6 +3,7 @@ package dev.fpslegacy;
 import dev.fpslegacy.monitor.Monitor;
 import dev.fpslegacy.config.FpsLegacyConfig;
 import dev.fpslegacy.config.Tuning;
+import dev.fpslegacy.render.AutoResolution;
 import net.fabricmc.loader.api.FabricLoader;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -45,9 +46,28 @@ public final class FpsLegacy {
 		return current;
 	}
 
-	/** 100 durante o lado "sem" da comparação. */
+	/** 100 durante o lado "sem" da comparação. Com a automática ligada, o controle vira o máximo. */
 	public static int renderScale() {
-		return override != null ? 100 : config().renderScale();
+		if (override != null) {
+			return 100;
+		}
+		int max = config().renderScale();
+		if (!config().autoResolution()) {
+			return max;
+		}
+		return Math.max(FpsLegacyConfig.MIN_RENDER_SCALE, max * AutoResolution.percent() / 100);
+	}
+
+	public static void setAutoResolution(boolean on) {
+		Monitor.stop("Medição cancelada: a resolução mudou.");
+		config().setAutoResolution(on);
+		config().save(LOGGER);
+		AutoResolution.reset();
+	}
+
+	public static void setAutoTargetFps(int fps) {
+		config().setAutoTargetFps(fps);
+		config().save(LOGGER);
 	}
 
 	/** Muda e salva a resolução; usado pelo comando e pelo controle das opções. */

@@ -21,4 +21,23 @@ public final class ResolutionOption {
 				FpsLegacy.config().renderScale(),
 				FpsLegacy::setRenderScale);
 	}
+
+	public static OptionInstance<Boolean> createAuto() {
+		return OptionInstance.createBoolean("Resolução automática",
+				OptionInstance.cachedConstantTooltip(Component.literal(
+						"FPS Legacy: baixa a resolução do mundo quando o FPS fica abaixo da meta e volta quando"
+								+ " sobra. Leva alguns segundos para reagir. O controle de cima vira o máximo.")),
+				FpsLegacy.config().autoResolution(),
+				FpsLegacy::setAutoResolution);
+	}
+
+	public static OptionInstance<Integer> createTarget() {
+		return new OptionInstance<>("Meta de FPS",
+				OptionInstance.cachedConstantTooltip(Component.literal(
+						"FPS Legacy: FPS que a resolução automática tenta manter.")),
+				(caption, value) -> Component.literal("Meta de FPS: " + value),
+				new OptionInstance.IntRange(20, 60),
+				Math.max(20, Math.min(60, FpsLegacy.config().autoTargetFps())),
+				FpsLegacy::setAutoTargetFps);
+	}
 }

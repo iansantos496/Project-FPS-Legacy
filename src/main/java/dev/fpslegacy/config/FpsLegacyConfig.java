@@ -24,6 +24,10 @@ public final class FpsLegacyConfig {
 	/** Resolução do mundo em % (100 = normal). Vale em qualquer perfil. */
 	private int renderScale = 100;
 
+	/** Baixa a resolução sozinho quando o FPS cai abaixo da meta. */
+	private boolean autoResolution = false;
+	private int autoTargetFps = 30;
+
 	private transient Path file;
 	private transient boolean unreadable;
 
@@ -41,6 +45,22 @@ public final class FpsLegacyConfig {
 
 	public void setRenderScale(int percent) {
 		renderScale = percent;
+	}
+
+	public boolean autoResolution() {
+		return autoResolution;
+	}
+
+	public void setAutoResolution(boolean value) {
+		autoResolution = value;
+	}
+
+	public int autoTargetFps() {
+		return autoTargetFps <= 0 ? 30 : Math.max(10, Math.min(240, autoTargetFps));
+	}
+
+	public void setAutoTargetFps(int value) {
+		autoTargetFps = value;
 	}
 
 	public Tuning tuning() {

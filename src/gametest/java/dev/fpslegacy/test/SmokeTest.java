@@ -78,6 +78,7 @@ public class SmokeTest implements FabricClientGameTest {
 			context.waitTicks(40);
 			context.takeScreenshot("fim");
 			context.runOnClient(client -> client.player.connection.sendCommand("fpslegacy resolucao 100"));
+			checkAutoResolution(context);
 		}
 		for (Hooks.Hook hook : Hooks.Hook.values()) {
 			log("gancho " + hook + " " + (Hooks.seen(hook) ? "ok" : "NAO CHAMADO"));
@@ -136,6 +137,26 @@ public class SmokeTest implements FabricClientGameTest {
 		}
 		context.setScreen(() -> null);
 		context.waitTicks(5);
+	}
+
+	/** Meta impossível: tem que descer até 50%. Meta fácil: tem que voltar a 100%. */
+	private static void checkAutoResolution(ClientGameTestContext context) {
+		context.runOnClient(client -> {
+			client.options.enableVsync().set(false);
+			client.options.framerateLimit().set(260);
+			FpsLegacy.setAutoTargetFps(240);
+			FpsLegacy.setAutoResolution(true);
+		});
+		context.waitFor(client -> FpsLegacy.renderScale() == 50, 1200);
+		context.takeScreenshot("automatica50");
+		log("automatica: meta 240 levou a 50%");
+		context.runOnClient(client -> FpsLegacy.setAutoTargetFps(10));
+		context.waitFor(client -> FpsLegacy.renderScale() == 100, 2400);
+		log("automatica: meta 10 voltou a 100%");
+		context.runOnClient(client -> {
+			FpsLegacy.setAutoResolution(false);
+			FpsLegacy.setAutoTargetFps(30);
+		});
 	}
 
 	private static AbstractWidget find(GuiEventListener node) {

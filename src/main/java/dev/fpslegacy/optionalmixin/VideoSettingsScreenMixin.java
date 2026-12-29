@@ -17,6 +17,7 @@ public class VideoSettingsScreenMixin {
 			OptionsList list = screen.fpslegacy$list();
 			if (list != null) {
 				list.addBig(ResolutionOption.create());
+				list.addSmall(ResolutionOption.createAuto(), ResolutionOption.createTarget());
 			}
 		}
 	}

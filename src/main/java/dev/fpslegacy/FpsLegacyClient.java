@@ -1,5 +1,6 @@
 package dev.fpslegacy;
 
+import dev.fpslegacy.render.AutoResolution;
 import dev.fpslegacy.animation.AnimationClock;
 import dev.fpslegacy.command.Commands;
 import dev.fpslegacy.culling.Culler;
@@ -27,6 +28,7 @@ public final class FpsLegacyClient implements ClientModInitializer {
 
 		WorldRenderEvents.END_MAIN.register(context -> {
 			Monitor.onFrame();
+			AutoResolution.onFrame();
 			Culler.newFrame();
 		});
 		ClientTickEvents.END_CLIENT_TICK.register(client -> {
