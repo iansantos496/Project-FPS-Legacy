@@ -1,0 +1,106 @@
+package dev.fpslegacy.test;
+
+import dev.fpslegacy.FpsLegacy;
+import dev.fpslegacy.config.Profile;
+import dev.fpslegacy.diagnostics.Hooks;
+import dev.fpslegacy.monitor.Metrics;
+import dev.fpslegacy.monitor.Monitor;
+import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
+import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
+import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
+import net.fabricmc.loader.api.FabricLoader;
+
+import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
+
+/** Abre um mundo, monta uma cena e confere se cada parte do mod foi alcançada. */
+public class SmokeTest implements FabricClientGameTest {
+	@Override
+	public void runTest(ClientGameTestContext context) {
+		List<String> problems = new ArrayList<>();
+		try (TestSingleplayerContext world = context.worldBuilder().create()) {
+			world.getClientWorld().waitForChunksRender();
+			var server = world.getServer();
+			for (String command : new String[] {
+					"execute at @p run tp @p ~ ~ ~ 0 10",
+					// Parede entre o jogador e um porco e um baú escondidos.
+					"execute at @p run fill ~-3 ~ ~5 ~3 ~4 ~5 minecraft:stone",
+					"execute at @p run summon minecraft:pig ~ ~ ~8 {NoAI:1b}",
+					"execute at @p run setblock ~1 ~ ~8 minecraft:chest",
+					// À vista.
+					"execute at @p run summon minecraft:cow ~2 ~ ~3 {NoAI:1b}",
+					"execute at @p run setblock ~-2 ~ ~3 minecraft:chest",
+					"execute at @p run setblock ~ ~-1 ~3 minecraft:water" }) {
+				server.runCommand(command);
+			}
+			context.runOnClient(client -> {
+				FpsLegacy.config().setProfile(Profile.PERFORMANCE);
+				FpsLegacy.config().setShowHud(true);
+				FpsLegacy.apply();
+			});
+			context.waitTicks(40);
+			server.runCommand("execute at @p run particle minecraft:flame ~ ~1 ~3 1 1 1 0.05 2000 force");
+			context.waitTicks(40);
+			context.takeScreenshot("normal");
+
+			long[] hidden = context.computeOnClient(client -> new long[] {
+					Metrics.entitiesHidden, Metrics.blockEntitiesHidden, Metrics.particlesDropped });
+			log("ocultas entidades=" + hidden[0] + " blocos=" + hidden[1] + " particulas cortadas=" + hidden[2]);
+			if (hidden[0] == 0) {
+				problems.add("nenhuma entidade ocultada");
+			}
+			if (hidden[1] == 0) {
+				problems.add("nenhum bau ocultado");
+			}
+
+			context.runOnClient(client -> client.player.connection.sendCommand("fpslegacy resolucao 50"));
+			context.waitTicks(40);
+			context.takeScreenshot("resolucao50");
+
+			context.runOnClient(client -> client.player.connection.sendCommand("fpslegacy comparar 10"));
+			context.waitTicks(5);
+			context.waitFor(client -> !Monitor.busy(), ClientGameTestContext.NO_TIMEOUT);
+
+			context.runOnClient(client -> client.player.connection.sendCommand("fpslegacy relatorio"));
+			context.waitTicks(20);
+			sleep(7000);
+			context.waitTicks(40);
+			context.takeScreenshot("fim");
+			context.runOnClient(client -> client.player.connection.sendCommand("fpslegacy resolucao 100"));
+		}
+		for (Hooks.Hook hook : Hooks.Hook.values()) {
+			log("gancho " + hook + " " + (Hooks.seen(hook) ? "ok" : "NAO CHAMADO"));
+			if (!Hooks.seen(hook)) {
+				problems.add("gancho nao chamado: " + hook);
+			}
+		}
+		Path config = FabricLoader.getInstance().getConfigDir();
+		for (String name : new String[] { "fpslegacy-relatorio.txt", "fpslegacy-benchmark.csv" }) {
+			try {
+				Files.readAllLines(config.resolve(name)).forEach(line -> log(name + ": " + line));
+			} catch (IOException | UncheckedIOException e) {
+				problems.add("arquivo ausente: " + name);
+			}
+		}
+		if (!problems.isEmpty()) {
+			throw new AssertionError(String.join("; ", problems));
+		}
+		log("TUDO CERTO");
+	}
+
+	private static void log(String text) {
+		FpsLegacy.LOGGER.info("[teste] {}", text);
+	}
+
+	private static void sleep(long millis) {
+		try {
+			Thread.sleep(millis);
+		} catch (InterruptedException e) {
+			Thread.currentThread().interrupt();
+		}
+	}
+}

@@ -27,3 +27,13 @@ java {
 	sourceCompatibility = JavaVersion.VERSION_21
 	targetCompatibility = JavaVersion.VERSION_21
 }
+
+// Teste automático que abre o jogo (usado no GitHub). Não entra no .jar do mod.
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = "fpslegacy-test"
+		enableGameTests = false
+		eula = true
+	}
+}

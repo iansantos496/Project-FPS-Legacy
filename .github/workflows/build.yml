@@ -29,3 +29,28 @@ jobs:
             echo "=== $f"
             javap -v -p "$f" | grep -E '(method=|target=|value=|targets=|"[a-zA-Z_]+")' | grep -vE '^ *#' || true
           done
+
+  # Abre o jogo numa tela virtual, desenhando pelo processador (llvmpipe).
+  jogo:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          java-version: '25'
+          distribution: 'microsoft'
+      - run: sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri imagemagick
+      - run: chmod +x ./gradlew
+      - name: Abrir o jogo e testar
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+        run: xvfb-run -a -s "-screen 0 1440x900x24" ./gradlew runClientGameTest --stacktrace
+      - name: Fotos da tela (no log)
+        if: always()
+        run: |
+          find . -name '*.png' -path '*screenshots*' | while read -r f; do
+            echo "FOTO-INICIO $(basename "$f")"
+            convert "$f" -resize 427x267 -quality 55 jpg:- | base64 -w 120
+            echo "FOTO-FIM"
+          done
