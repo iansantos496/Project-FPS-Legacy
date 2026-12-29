@@ -35,7 +35,7 @@ Ajustes: `entidades`, `blocos`, `itens_longe`, `estabilizador`, `animacoes_lenta
 ## Resolução menor
 Em **Opções > Vídeo**, o primeiro controle é "Resolução do mundo". Também dá por comando.
 
-Logo abaixo ficam **Resolução automática** (desligada por padrão) e **Meta de FPS** (20 a 60, padrão 30). Com ela ligada, o mundo vai para 75% ou 50% do controle de cima quando o FPS fica abaixo da meta por alguns segundos, e volta quando há folga. Ela reage, não prevê: travadas curtas não são evitadas. Se o gargalo não for o desenho, a imagem fica borrada sem ganhar FPS.
+Logo abaixo ficam **Resolução automática** (desligada por padrão) e **Meta de FPS** (20 a 60, padrão 30). Com ela ligada, o mundo vai para 75% ou 50% do controle de cima quando o FPS fica abaixo da meta por alguns segundos, e volta quando há folga. Ela reage, não prevê: travadas curtas não são evitadas. Se uma baixa não render pelo menos 8% de FPS, ela é desfeita e só tenta de novo depois de um tempo.
 
 Comece com `/fpslegacy resolucao 75`; se quiser mais, `50`. O HUD e os menus continuam nítidos, o mundo fica borrado. Desligada (100%) por padrão. Entra no `comparar`. Com Iris instalado, não age. Se der erro, ela se desliga até reiniciar. Contorno de entidades brilhando pode sair diferente.
 

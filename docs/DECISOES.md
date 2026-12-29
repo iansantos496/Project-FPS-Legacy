@@ -18,3 +18,4 @@
 | D14 | Alvos dos Mixins conferidos com os dados do Parchment 1.21.11 e com o código do Sodium e do Fabric API | Não dá para compilar contra o Minecraft neste ambiente; isso reduz o risco, mas não substitui a compilação. |
 | D15 | Resolução menor: trocar a tela principal só durante o desenho do mundo e ampliar com o blit do próprio jogo; fora dos perfis e desligada por padrão | Muda a imagem, então só liga se o usuário pedir. Técnica conferida no mod RenderScale (MIT); o código aqui é próprio. |
 | D16 | Resolução automática em degraus (100/75/50% do escolhido): baixa após uma janela de 2 s, sobe após cinco; espera dobra se cair logo depois de subir; desligada por padrão | Evitar ficar alternando. Lógica sem Minecraft em AutoScale. |
+| D17 | Desfazer a baixa que não render 8% de FPS; com VSync, a folga para subir é medida contra a taxa da tela | Não borrar à toa e não ficar preso em resolução baixa. |

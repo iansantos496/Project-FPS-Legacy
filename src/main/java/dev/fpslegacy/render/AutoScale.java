@@ -22,6 +22,18 @@ public final class AutoScale {
 	/** Janelas desde a última subida. */
 	private int sinceUp = Integer.MAX_VALUE / 2;
 	private double lastFps;
+	/** Uma baixa precisa render ao menos isto, senão é desfeita. */
+	private static final double MIN_GAIN = 1.08;
+	private static final int HOLD = 30;
+	private static final int MAX_HOLD = 150;
+
+	/** A próxima janela válida confere se a última baixa deu FPS. */
+	private boolean checking;
+	private double fpsBeforeDrop;
+	/** Janelas em que não baixa, depois de uma baixa que não adiantou. */
+	private int hold;
+	private int nextHold = HOLD;
+	private int reverts;
 
 	/** Em % do máximo escolhido pelo jogador. */
 	public int percent() {
@@ -32,12 +44,19 @@ public final class AutoScale {
 		return lastFps;
 	}
 
+	/** Quantas baixas foram desfeitas por não darem FPS. */
+	public int reverts() {
+		return reverts;
+	}
+
 	/** Volta ao máximo e esquece o histórico. */
 	public void reset() {
 		step = 0;
 		upWindows = UP_WINDOWS;
 		sinceUp = Integer.MAX_VALUE / 2;
 		settling = false;
+		hold = 0;
+		nextHold = HOLD;
 		discard();
 	}
 
@@ -46,6 +65,8 @@ public final class AutoScale {
 		time = 0;
 		frames = 0;
 		good = 0;
+		// O FPS de antes da pausa não serve mais para comparar.
+		checking = false;
 	}
 
 	/** @param cap limite de FPS do jogo. Retorna true se o degrau mudou. */
@@ -68,15 +89,34 @@ public final class AutoScale {
 			return false;
 		}
 		sinceUp++;
-		if (fps < Math.min(target, cap) * 0.9) {
+		if (hold > 0) {
+			hold--;
+		}
+		boolean slow = fps < Math.min(target, cap) * 0.9;
+		if (checking) {
+			checking = false;
+			if (slow && fps < fpsBeforeDrop * MIN_GAIN) {
+				// Borrou e não ganhou: o gargalo não é o desenho.
+				step--;
+				reverts++;
+				hold = nextHold;
+				nextHold = Math.min(MAX_HOLD, nextHold * 2);
+				settling = true;
+				return true;
+			}
+			nextHold = HOLD;
+		}
+		if (slow) {
 			good = 0;
-			if (step == STEPS.length - 1) {
+			if (step == STEPS.length - 1 || hold > 0) {
 				return false;
 			}
 			// Subiu e logo caiu de novo: da próxima vez espera o dobro.
 			upWindows = sinceUp <= 10 ? Math.min(MAX_UP_WINDOWS, upWindows * 2) : UP_WINDOWS;
 			step++;
 			settling = true;
+			checking = true;
+			fpsBeforeDrop = fps;
 			return true;
 		}
 		if (step > 0 && fps >= Math.min(target * 1.3, cap * 0.95)) {

@@ -5,6 +5,7 @@ import dev.fpslegacy.config.Profile;
 import dev.fpslegacy.diagnostics.Hooks;
 import dev.fpslegacy.monitor.Metrics;
 import dev.fpslegacy.monitor.Monitor;
+import dev.fpslegacy.render.AutoResolution;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
@@ -139,7 +140,7 @@ public class SmokeTest implements FabricClientGameTest {
 		context.waitTicks(5);
 	}
 
-	/** Meta impossível: tem que descer até 50%. Meta fácil: tem que voltar a 100%. */
+	/** Meta impossível: desce até 50% ou desfaz por não ganhar FPS. Meta fácil: tem que voltar a 100%. */
 	private static void checkAutoResolution(ClientGameTestContext context) {
 		context.runOnClient(client -> {
 			client.options.enableVsync().set(false);
@@ -147,9 +148,9 @@ public class SmokeTest implements FabricClientGameTest {
 			FpsLegacy.setAutoTargetFps(240);
 			FpsLegacy.setAutoResolution(true);
 		});
-		context.waitFor(client -> FpsLegacy.renderScale() == 50, 1200);
+		context.waitFor(client -> FpsLegacy.renderScale() == 50 || AutoResolution.reverts() > 0, 1200);
 		context.takeScreenshot("automatica50");
-		log("automatica: meta 240 levou a 50%");
+		log("automatica: meta 240 deu " + FpsLegacy.renderScale() + "%, desfeitas=" + AutoResolution.reverts());
 		context.runOnClient(client -> FpsLegacy.setAutoTargetFps(10));
 		context.waitFor(client -> FpsLegacy.renderScale() == 100, 2400);
 		log("automatica: meta 10 voltou a 100%");
